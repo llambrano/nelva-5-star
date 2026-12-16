@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5 Star Nelva: today's design and the UX decisions behind it</title>
+</head>
+<body style="margin:0;background:#F7F5F0">
+<div style="max-width:680px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#123F43;background:#FFFFFF">
+
+<p style="margin:0 0 6px;font-size:12px;color:#51686B"><b>Subject:</b> 5 Star Nelva: new review page, practice dashboard and main menu</p>
+<hr style="border:none;border-top:1px solid #DCE6E4;margin:12px 0 20px">
+
+<p>Hi Bryan,</p>
+
+<p>Today I redesigned 5 Star Nelva (Reputation Management), both what the patient sees and what the practice sees in the Nelva portal. Below are the changes and the reasons behind each decision. Everything in the screenshots is sample data with a fictional practice, Juniper Hill Oral Surgery.</p>
+
+<p>You can click through all of it here: <a href="https://llambrano.github.io/nelva-5-star/" style="color:#127672">llambrano.github.io/nelva-5-star</a></p>
+
+<h2 style="font-size:18px;margin:28px 0 8px">1. The review page moves to Nelva</h2>
+<p>The review page will live on each practice's Nelva subdomain. For Liberty that's <b>los.hirenelva.com/review</b>, replacing review.libertyoralsurgery.com. This connects 5 Star Nelva to the rest of Nelva, so every rating and every note is tracked and shows up in the practice's dashboard. Review requests also aren't tied to the Day 10 email anymore: each practice can choose when to send them, and the team can send one on demand from the Patient Chart when a patient is in the office.</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px">2. A review flow that keeps us within Google's rules</h2>
+<p>The current page sends 4–5 star patients to Google and 1–3 star patients to a private form only. Google calls this "review gating" and prohibits it: its rules forbid discouraging negative reviews or only asking happy patients to post. A practice caught doing it can have reviews removed or its listing penalized. The new flow keeps the benefit (we hear about problems first) without that risk:</p>
+<ul style="padding-left:20px;margin:0 0 12px">
+<li><b>4–5 stars:</b> the patient sees only the "Post a review on Google" button.</li>
+<li><b>1–3 stars:</b> "Tell our team what happened" comes first, and the Google option stays visible below it.</li>
+<li><b>After a patient sends a note:</b> a thank-you page says someone from the team will get back to them as soon as possible.</li>
+</ul>
+<p style="margin:16px 0 6px"><img src="https://llambrano.github.io/nelva-5-star/email/01-review-page-phone.png" alt="Review page on a phone: 4–5 stars, 1–3 stars, and the thank-you page" width="632" style="width:100%;max-width:632px;height:auto;border:1px solid #DCE6E4;border-radius:8px"></p>
+<p style="font-size:13px;color:#51686B;margin:0 0 8px">The review page on a phone. There's also a desktop version, and practices with several offices start with an office picker.</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px">3. The practice dashboard</h2>
+<p>The dashboard gives the team the answers in the order they need them: how we're doing on Google, who needs a call, and which reviews need a reply.</p>
+<ul style="padding-left:20px;margin:0 0 12px">
+<li><b>Summary cards:</b> Google rating by office, new Google reviews, the average rating patients gave in Nelva, and how many low ratings need follow-up.</li>
+<li><b>From review request to Google:</b> how many patients were asked, opened the link, rated, and went on to Google.</li>
+<li><b>Date range and office pickers</b> at the top, so a practice with several offices can look at each one.</li>
+</ul>
+<p style="margin:16px 0 6px"><img src="https://llambrano.github.io/nelva-5-star/email/02-dashboard-overview.png" alt="5 Star Nelva dashboard overview" width="632" style="width:100%;max-width:632px;height:auto;border:1px solid #DCE6E4;border-radius:8px"></p>
+
+<p><b>By provider, as a chart instead of a table.</b> Most practices have fewer than 10 providers, so each one gets a row: their average rating against the practice average, how many of their patients rated and went to Google, and their number of follow-ups. Clicking a provider's follow-up count filters the list below to their patients, and clicking it again shows everyone.</p>
+<p style="margin:16px 0 6px"><img src="https://llambrano.github.io/nelva-5-star/email/03-provider-filter.png" alt="By provider chart filtering the private feedback list" width="632" style="width:100%;max-width:632px;height:auto;border:1px solid #DCE6E4;border-radius:8px"></p>
+
+<p><b>Private feedback and low ratings.</b> Every rating of 3 stars or less, with the patient's note, appears here, and the team is alerted when a new one comes in. Each one moves from New to Contacted to Resolved. Clicking a row opens the details in a window over the list, so the team never loses their place. It also flags patients who went on to Google too, so a public review may follow.</p>
+<p style="margin:16px 0 6px"><img src="https://llambrano.github.io/nelva-5-star/email/04-feedback-detail.png" alt="Feedback details window" width="632" style="width:100%;max-width:632px;height:auto;border:1px solid #DCE6E4;border-radius:8px"></p>
+
+<p><b>Replying to Google reviews.</b> Nelva drafts a reply to every new Google review, and nothing is posted until someone on the team approves or edits it. While someone edits a reply, Nelva warns them if the text could confirm that the reviewer is a patient or mention their treatment, which protects patient privacy (HIPAA). The reviews are grouped as Waiting for a reply / Replied / All, with a "Show more" button instead of a small scrolling box, which is hard to use, especially for older staff.</p>
+<p style="margin:16px 0 6px"><img src="https://llambrano.github.io/nelva-5-star/email/05-google-replies.png" alt="Editing a Nelva draft reply with the privacy warning" width="632" style="width:100%;max-width:632px;height:auto;border:1px solid #DCE6E4;border-radius:8px"></p>
+
+<h2 style="font-size:18px;margin:28px 0 8px">4. The main menu of the platform</h2>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr>
+<td style="vertical-align:top;padding-right:20px">
+<p style="margin-top:0">I reorganized the portal's main menu around how practices work:</p>
+<ul style="padding-left:20px;margin:0 0 12px">
+<li><b>Admin</b> (Providers, Staff, Practice) is now one collapsible group. These are set up once and rarely touched, so they shouldn't take space every day.</li>
+<li><b>Patients</b> stays at the top level, since the team uses it all the time.</li>
+<li>A divider, then the <b>Nelva skills</b>: 5 Star Nelva, PostOp and PreEducation (previously Video Library). Each new skill gets its own spot in the menu.</li>
+<li><b>Home</b> stays as a placeholder for now. We'll design the overview once more skills are live.</li>
+</ul>
+</td>
+<td style="vertical-align:top;width:170px"><img src="https://llambrano.github.io/nelva-5-star/email/06-main-menu.png" alt="New main menu" width="160" style="width:160px;height:auto;border-radius:8px"></td>
+</tr></table>
+
+<h2 style="font-size:18px;margin:28px 0 8px">5. What Google allows</h2>
+<p>Google doesn't let any app write a review on a patient's behalf, so patients always post on Google itself. Our button opens straight to the review box for the right office. Through Google's API, Nelva can read the reviews and the rating and post the practice's replies. Each practice will need to authorize Nelva on its Google Business Profile.</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px">Next steps</h2>
+<p>Rafa and Mo have the full handoff (checklist and open questions) in the project repo. I need three decisions from you:</p>
+<ol style="padding-left:20px;margin:0 0 12px">
+<li>Are you OK moving Liberty to the new review flow, where Google is always offered?</li>
+<li>Who on your team should get the alert when a patient rates 3 stars or less?</li>
+<li>For reviews requested in the office, should the link go to the patient by text, by email, or as a QR code they scan?</li>
+</ol>
+
+<p>Can we take 20 minutes this week to go through it together?</p>
+
+<p>Thank you,<br>Libardo</p>
+</div>
+</body>
+</html>
