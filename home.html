@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelva portal: home (placeholder)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#127672}a:hover{color:#123F43}
+.nv:hover{background:#1E5357 !important;color:#FFFFFF !important}
+.lk:hover{background:#DDF4EC !important}
+.lk5:hover{background:#0C2E31 !important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px}
+</style>
+<style>
+html,body{margin:0;background:#E9EFED}
+body{padding-top:var(--bar,40px)}
+.proto-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;
+  padding:10px 20px;background:#0C2E31;color:#fff;font:600 14px 'Source Sans 3',system-ui,sans-serif}
+.proto-bar a{color:#9FDCC3;text-decoration:none;margin-left:14px}
+.proto-bar a:hover{color:#fff}
+.proto-bar a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.proto-note{font-weight:400;color:#C9DCD9}
+.proto-board{width:100%}
+@media (max-width:800px){.proto-note{display:none}}
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <span>5 Star Nelva <span class="proto-note">· prototype with made-up patients, "today" is 12/16/2026</span></span>
+  <nav><a href="./">Start</a><a href="home.html" aria-current="page">Portal</a><a href="dashboard.html">Dashboard</a><a href="review-phone.html">Review page: phone</a><a href="review-desktop.html">Review page: desktop</a></nav>
+</div>
+<div class="proto-board" id="board"></div>
+<script type="text/x-template" id="tpl">
+<div style="display: flex; flex-wrap: wrap; min-height: 700px; background: #F7F5F0; font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif; color: #123F43">
+<nav aria-label="Main" style="flex: 0 0 236px; box-sizing: border-box; background: #123F43; color: #FFFFFF; padding: 28px 14px 18px; display: flex; flex-direction: column; gap: 22px">
+<img src="assets/nelva-logo-dark.png" alt="Nelva" style="width: 118px; height: auto; margin-left: 12px">
+<button type="button" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; margin: 0 8px; border: 1px solid #3E6A6D; border-radius: 10px; background: #1B4B4F; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">TestLicense <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a class="nv" href="home.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: #0E3236; background: #2AB7B3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>Home</a>
+<button type="button" class="nv" onClick="{{toggleAdmin}}" aria-expanded="{{adminOpenStr}}" aria-controls="admin-menu" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: none; border-radius: 10px; background: transparent; color: #DDF4EC; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex: 1">Admin</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{adminRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{adminOpen}}" hint-placeholder-val="{{false}}">
+<div id="admin-menu" style="display: flex; flex-direction: column; gap: 2px; margin: -2px 0 4px; border-left: 2px solid #2D5B5E; margin-left: 24px">
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px 0 30px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; color: #DDF4EC; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v3a5 5 0 0 0 10 0v-2"></path><circle cx="20" cy="12" r="2"></circle></svg>Providers</a>
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px 0 30px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; color: #DDF4EC; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"></path></svg>Staff</a>
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px 0 30px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; color: #DDF4EC; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"></path><path d="M9 21v-6h6v6"></path></svg>Practice</a>
+</div>
+</sc-if>
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: #DDF4EC; background: transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Patients</a>
+<div role="separator" aria-hidden="true" style="height: 1px; margin: 8px 10px; background: #2D5B5E"></div>
+<a class="nv" href="dashboard.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: #DDF4EC; background: transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"></path></svg>5 Star Nelva</a>
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: #DDF4EC; background: transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>PostOp</a>
+<a class="nv" href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: #DDF4EC; background: transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path></svg>PreEducation</a>
+</div>
+<div style="margin-top: auto; border-top: 1px solid #2D5B5E; padding: 16px 2px 0; display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #F47C6B; color: #123F43; display: flex; align-items: center; justify-content: center; font-weight: 700">L</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 13px; white-space: nowrap">Libardo Lambrano</span><span style="display: block; font-size: 12px; color: #A9C9C6">TestLicense</span></span>
+<button type="button" aria-label="Sign out" style="width: 44px; height: 44px; border: none; background: none; color: #DDF4EC; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14 4h5v16h-5"></path><path d="M10 8l-4 4 4 4M6 12h10"></path></svg></button>
+</div>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 34px; display: flex">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #A9C4C0; border-radius: 16px; text-align: center; color: #51686B; padding: 40px">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #123F43">Home</div>
+<div style="font-size: 15px; max-width: 420px; line-height: 1.5">Placeholder. The home overview will be designed once more skills are available.</div>
+</div>
+</main>
+</div>
+</script>
+<script src="prototype/runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { adminOpen: false }; }
+  renderVals() {
+    const open = !!this.state?.adminOpen;
+    return { adminOpen: open, adminOpenStr: String(open), adminRot: open ? '180deg' : '0deg', toggleAdmin: () => this.setState({ adminOpen: !open }) };
+  }
+}
+(function () {
+  var bar = document.querySelector('.proto-bar');
+  var setBar = function () { document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px'); };
+  setBar(); window.addEventListener('resize', setBar);
+})();
+var props = {};
+if (/[?&]offices=2/.test(location.search)) props.multiOffice = true;
+var m = /[?&]providers=(\d+)/.exec(location.search); if (m) props.providers = m[1];
+mountBoard(Component, document.getElementById('tpl'), document.getElementById('board'), props);
+</script>
+</body>
+</html>

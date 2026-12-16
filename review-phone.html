@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Star Nelva: patient review page (phone)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#127672}a:hover{color:#123F43}
+.rv-star{transition:transform .12s}
+.rv-star:hover{transform:scale(1.08)}
+.rv-btn:hover{background:#0C2E31 !important}
+.rv-ghost:hover{background:#DDF4EC !important}
+.rv-off:hover{border-color:#2AB7B3 !important;background:#F7F5F0 !important}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px}
+</style>
+<style>
+html,body{margin:0;background:#E9EFED}
+body{padding-top:var(--bar,40px)}
+.proto-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;
+  padding:10px 20px;background:#0C2E31;color:#fff;font:600 14px 'Source Sans 3',system-ui,sans-serif}
+.proto-bar a{color:#9FDCC3;text-decoration:none;margin-left:14px}
+.proto-bar a:hover{color:#fff}
+.proto-bar a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.proto-note{font-weight:400;color:#C9DCD9}
+.proto-board{width:390px;max-width:100%;margin:0 auto;box-shadow:0 0 0 1px #DCE6E4}
+@media (max-width:800px){.proto-note{display:none}}
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <span>5 Star Nelva <span class="proto-note">· prototype with made-up patients, "today" is 12/16/2026</span></span>
+  <nav><a href="./">Start</a><a href="home.html">Portal</a><a href="dashboard.html">Dashboard</a><a href="review-phone.html" aria-current="page">Review page: phone</a><a href="review-desktop.html">Review page: desktop</a></nav>
+</div>
+<div class="proto-board" id="board"></div>
+<script type="text/x-template" id="tpl">
+<div style="width: 390px; min-height: 1000px; box-sizing: border-box; background: #F7F5F0; font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif; color: #123F43; display: flex; flex-direction: column">
+<div style="background: #FFFFFF; border-bottom: 1px solid #DCE6E4; padding: 10px 16px; font-size: 13px; color: #51686B; text-align: center">juniperhill.hirenelva.com/review</div>
+<div style="padding: 24px 20px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div data-picture-slot="contain" style="width: 200px; height: 60px; border: 2px dashed #A9C4C0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: .08em; color: #51686B; font-weight: 600">PRACTICE LOGO</div>
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; margin-top: 8px">Juniper Hill Oral Surgery</div>
+<div style="font-size: 15px; color: #127672; font-weight: 600">{{officeName}}</div>
+</div>
+
+<sc-if value="{{isOffice}}" hint-placeholder-val="{{false}}">
+<div style="padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; text-align: center">Which office did you visit?</div>
+<sc-for list="{{offices}}" as="o" hint-placeholder-count="2">
+<button type="button" class="rv-off" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 14px 16px; background: #FFFFFF; border: 1.5px solid #DCE6E4; border-radius: 16px; cursor: pointer; font: inherit; color: #123F43; text-align: left">
+<span style="width: 46px; height: 46px; border-radius: 12px; background: #DDF4EC; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+<span style="flex: 1"><span style="display: block; font-family: Manrope, sans-serif; font-weight: 800; font-size: 17px">{{o.name}}</span><span style="display: block; font-size: 14px; color: #51686B">{{o.addr}}</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#51686B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isRate}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; align-items: center; padding: 12px 20px 24px; gap: 10px">
+<div aria-hidden="true" style="width: 132px; height: 132px; border-radius: 50%; padding: 5px; background: #2AB7B3"><div style="width: 100%; height: 100%; border-radius: 50%; background: #DDF4EC; display: flex; align-items: center; justify-content: center; font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; color: #127672">LO</div></div>
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 18px">Dr. Lena Ortiz</div>
+</div>
+<div style="background: #FFFFFF; border-top: 1px solid #DCE6E4; border-bottom: 1px solid #DCE6E4; padding: 28px 20px 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 21px">Hi Adam, how was your experience?</div>
+<div role="radiogroup" aria-label="Your rating" style="display: flex; gap: 6px">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="5">
+<button type="button" class="rv-star" role="radio" aria-checked="{{s.on}}" aria-label="{{s.label}}" onClick="{{s.pick}}" style="width: 56px; height: 56px; padding: 4px; border: none; background: none; cursor: pointer; border-radius: 10px">
+<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="{{s.fill}}" stroke="{{s.stroke}}" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="min-height: 22px; font-size: 16px; font-weight: 600; color: #127672">{{ratingLabel}}</div>
+<button type="button" class="rv-btn" onClick="{{toNext}}" disabled="{{noRating}}" style="min-height: 52px; min-width: 200px; padding: 0 28px; border: none; border-radius: 999px; background: {{continueBg}}; color: #FFFFFF; font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Continue</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isNext}}" hint-placeholder-val="{{false}}">
+<div style="padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: center; gap: 4px" aria-label="You rated {{rating}} out of 5">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="{{s.fill}}" stroke="{{s.stroke}}" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-for>
+</div>
+<div style="text-align: center; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.25">{{thanksTitle}}</div>
+<div style="font-size: 16px; color: #51686B; line-height: 1.45">{{thanksText}}</div>
+</div>
+<sc-if value="{{low}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px rgba(18,63,67,.05)">
+<label for="rv-note" style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 17px">Tell our team what happened</label>
+<div style="font-size: 15px; color: #51686B; line-height: 1.45">This goes only to the practice, and someone from our team will get back to you.</div>
+<textarea id="rv-note" placeholder="Type your message" style="min-height: 110px; border: 1.5px solid #DCE6E4; border-radius: 12px; padding: 12px; font: inherit; font-size: 16px; color: #123F43; resize: vertical"></textarea>
+<button type="button" class="rv-btn" onClick="{{sendNote}}" style="min-height: 52px; border: none; border-radius: 999px; background: #123F43; color: #FFFFFF; font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Send to our team</button>
+</div>
+</sc-if>
+<div style="background: #FFFFFF; border: 1px solid #DCE6E4; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px rgba(18,63,67,.05)">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 17px">{{gTitle}}</div>
+<div style="font-size: 15px; color: #51686B; line-height: 1.45">{{gText}}</div>
+<button type="button" class="rv-btn" onClick="{{toGoogle}}" style="min-height: 52px; border: none; border-radius: 999px; background: {{gBg}}; color: {{gFg}}; border: 1.5px solid #123F43; font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px">Post a review on Google <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{gFg}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+</div>
+<button type="button" onClick="{{restart}}" style="align-self: center; min-height: 44px; border: none; background: none; color: #51686B; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer">Change my rating</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSent}}" hint-placeholder-val="{{false}}">
+<div style="padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 18px; text-align: center; align-items: center">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #DDF4EC; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#127672" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.25">Thank you, Adam.</div>
+<div style="font-size: 17px; color: #33484B; line-height: 1.5">We appreciate your candid feedback. Someone from our team will get back to you as soon as possible.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGoogle}}" hint-placeholder-val="{{false}}">
+<div style="padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; color: #51686B; text-align: center">Sample of what opens next: the practice's Google listing</div>
+<div style="background: #FFFFFF; border: 1px solid #DADCE0; border-radius: 14px; overflow: hidden; font-family: Roboto, Arial, sans-serif; color: #202124">
+<div style="padding: 12px 16px; border-bottom: 1px solid #E0E0E0; font-size: 18px; color: #5F6368">Google</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 18px">Juniper Hill Oral Surgery · {{officeName}}</div>
+<div style="font-size: 14px; color: #70757A">4.8 ★★★★★ (312) · Oral surgeon</div>
+<div style="border: 1px solid #DADCE0; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px"><b>Adam</b> · Posting publicly</div>
+<div style="display: flex; gap: 4px" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="#DADCE0"></path></svg><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="#DADCE0"></path></svg><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="#DADCE0"></path></svg><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="#DADCE0"></path></svg><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.3l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3 6 20.7l1.3-6.7-5-4.7 6.8-.8z" fill="#DADCE0"></path></svg></div>
+<div style="min-height: 70px; border: 1px solid #DADCE0; border-radius: 8px; padding: 10px; font-size: 14px; color: #70757A">Share details of your own experience at this place</div>
+<div style="align-self: flex-start; background: #1A73E8; color: #FFFFFF; border-radius: 20px; padding: 9px 22px; font-size: 14px">Post</div>
+</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #51686B; line-height: 1.45; text-align: center">Google opens with empty stars: its link can't carry the rating over.</div>
+<button type="button" class="rv-ghost" onClick="{{backNext}}" style="min-height: 48px; border: 1.5px solid #DCE6E4; border-radius: 999px; background: #FFFFFF; color: #123F43; font-family: Manrope, sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">Back to the review page</button>
+</div>
+</sc-if>
+
+<div style="margin-top: auto; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #51686B; text-align: center">
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 14px; color: #123F43; letter-spacing: .1em">NELVA</div>
+<div>Questions about your recovery? Call Nelva, our AI practice liaison.</div>
+</div>
+</div>
+</script>
+<script src="prototype/runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step: null, rating: 0, office: 'North Office', from: null }; }
+  renderVals() {
+    const multi = this.props.multiOffice ?? false;
+    const step = this.state.step || (multi ? 'office' : 'rate');
+    const r = this.state.rating;
+    const LABELS = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+    const low = r > 0 && r <= 3;
+    const stars = [1,2,3,4,5].map((n) => ({
+      on: String(n === r), label: n + (n > 1 ? ' stars' : ' star'),
+      fill: n <= r ? '#FFB93B' : '#FFFFFF', stroke: n <= r ? '#E59B16' : '#9BCFCC',
+      pick: () => this.setState({ rating: n })
+    }));
+    const offices = [
+      { name: 'North Office', addr: '1200 Juniper Hill Rd, Suite 4' },
+      { name: 'South Office', addr: '88 Cedar Park Ave' }
+    ].map((o) => ({ ...o, pick: () => this.setState({ office: o.name, step: 'rate' }) }));
+    return {
+      isOffice: step === 'office', isRate: step === 'rate', isNext: step === 'next', isGoogle: step === 'google',
+      officeName: step === 'office' ? 'Leave a review' : this.state.office,
+      offices, stars, rating: r,
+      ratingLabel: r ? LABELS[r - 1] : 'Tap a star to rate',
+      noRating: r === 0, continueBg: r ? '#123F43' : '#8FA9A7',
+      thanksTitle: low ? 'Thank you for being honest, Adam.' : 'Thank you, Adam!',
+      thanksText: low ? 'We are sorry your visit fell short. Please tell us what happened so we can make it right.' : 'We are so glad your visit went well. Your rating has been shared with our team.',
+      low, isSent: step === 'sent',
+      gTitle: low ? 'Or share your review on Google' : 'Share your review on Google',
+      gText: low ? 'If you would like to, you can post a public review too.' : 'Your words help other patients choose their care. It takes about a minute.',
+      gBg: low ? '#FFFFFF' : '#123F43', gFg: low ? '#123F43' : '#FFFFFF',
+      toNext: () => { if (this.state.rating) this.setState({ step: 'next' }); },
+      toGoogle: () => this.setState({ from: step, step: 'google' }),
+      backNext: () => this.setState({ step: this.state.from || 'next' }),
+      sendNote: () => this.setState({ step: 'sent' }),
+      restart: () => this.setState({ step: 'rate' })
+    };
+  }
+}
+(function () {
+  var bar = document.querySelector('.proto-bar');
+  var setBar = function () { document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px'); };
+  setBar(); window.addEventListener('resize', setBar);
+})();
+var props = {};
+if (/[?&]offices=2/.test(location.search)) props.multiOffice = true;
+var m = /[?&]providers=(\d+)/.exec(location.search); if (m) props.providers = m[1];
+mountBoard(Component, document.getElementById('tpl'), document.getElementById('board'), props);
+</script>
+</body>
+</html>

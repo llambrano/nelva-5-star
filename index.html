@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Star Nelva — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F5F0;color:#123F43;font:16px/1.5 'Source Sans 3',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px}
+h1{font:800 30px/1.2 Manrope,system-ui,sans-serif;margin:0 0 8px}
+h2{font:800 16px Manrope,system-ui,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;color:#51686B}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0}
+a.card{display:block;background:#fff;border:1px solid #DCE6E4;border-radius:16px;padding:22px;text-decoration:none;color:#123F43;
+  box-shadow:0 1px 2px rgba(18,63,67,.06),0 2px 10px rgba(18,63,67,.05)}
+a.card:hover{border-color:#2AB7B3}
+a.card:focus-visible{outline:2px solid #2AB7B3;outline-offset:2px}
+.go{display:inline-block;margin-top:10px;font-weight:600;color:#127672}
+ul{padding-left:20px;color:#51686B;margin:0 0 12px}
+.note{font-size:14px;border-top:1px solid #DCE6E4;padding-top:16px}
+a{color:#127672}
+</style>
+</head>
+<body>
+<main>
+  <h1>5 Star Nelva</h1>
+  <p>Clickable prototype of the 5 Star Nelva (Reputation Management) skill: the page patients use to rate their visit, and the dashboard the practice sees in the Nelva portal.</p>
+  <div class="cards">
+    <a class="card" href="dashboard.html"><h2>Practice dashboard</h2><p>Ratings, private feedback, Google reviews and Nelva-drafted replies, inside the portal.</p><span class="go">Open dashboard →</span></a>
+    <a class="card" href="review-phone.html"><h2>Review page: phone</h2><p>What the patient sees after tapping Leave a review.</p><span class="go">Open phone →</span></a>
+    <a class="card" href="review-desktop.html"><h2>Review page: desktop</h2><p>The same page on a computer.</p><span class="go">Open desktop →</span></a>
+    <a class="card" href="review-phone.html?offices=2"><h2>Review page: 2 offices</h2><p>Starts with an office picker, for practices with more than one location.</p><span class="go">Open →</span></a>
+  </div>
+  <h2>Things to try</h2>
+  <ul>
+    <li>On the review page, pick 1–3 stars: the note to the team comes first and Google stays below it. Pick 4–5: only the Google button shows.</li>
+    <li>Send a note to the team to see the thank-you page.</li>
+    <li>On the dashboard, open the date and office pickers, click a summary box or a provider's follow-up count to filter, click a patient row, and edit a Nelva draft reply (try typing "swelling").</li>
+    <li>Open Admin in the sidebar. Home is a placeholder for now.</li>
+  </ul>
+  <p class="note">All patients, providers, offices and reviews are made up (Juniper Hill Oral Surgery is a fictional practice), with "today" set to 12/16/2026. The build checklist and open questions are in the <a href="https://github.com/llambrano/nelva-5-star#readme">README</a>.</p>
+</main>
+</body>
+</html>
